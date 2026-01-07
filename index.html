@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Boshqaruv Tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dark Mode Tugmasi -->
+    <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <div class="container">
+        <!-- Xabarnoma oynasi (Alert) -->
+        <div id="alert-box" class="alert hidden"></div>
+
+        <!-- 1. Kirish (Login) Oynasi -->
+        <div id="login-section" class="card">
+            <h2>Tizimga kirish</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Login" required>
+                <div class="password-container">
+                    <input type="password" id="login-password" placeholder="Parol" required>
+                    <button type="button" id="toggle-password" class="eye-btn">👁️</button>
+                </div>
+                <button type="submit">Kirish</button>
+            </form>
+        </div>
+
+        <!-- 2. Bosh Admin Paneli -->
+        <div id="admin-panel" class="panel hidden">
+            <header>
+                <h2>Bosh Admin Paneli</h2>
+                <button class="logout-btn" onclick="logout()">Chiqish</button>
+            </header>
+            <div class="content" id="admin-content">
+                <!-- Admin funksiyalari JS orqali yuklanadi -->
+            </div>
+        </div>
+
+        <!-- 3. Direktor Paneli -->
+        <div id="director-panel" class="panel hidden">
+            <header>
+                <h2 id="director-school-name">Maktab Direktori</h2>
+                <button class="logout-btn" onclick="logout()">Chiqish</button>
+            </header>
+            <div class="content" id="director-content"></div>
+        </div>
+
+        <!-- 4. O'qituvchi Paneli -->
+        <div id="teacher-panel" class="panel hidden">
+            <header>
+                <h2 id="teacher-name-display">O'qituvchi</h2>
+                <button class="logout-btn" onclick="logout()">Chiqish</button>
+            </header>
+            <div class="content" id="teacher-content"></div>
+        </div>
+
+        <!-- 5. O'quvchi Paneli -->
+        <div id="student-panel" class="panel hidden">
+            <header>
+                <h2 id="student-name-display">O'quvchi</h2>
+                <button class="logout-btn" onclick="logout()">Chiqish</button>
+            </header>
+            <div class="content" id="student-content"></div>
+        </div>
+
+        <!-- 6. Chat Oynasi (Modal) -->
+        <div id="chat-modal" class="modal hidden">
+            <div class="chat-container">
+                <header class="chat-header">
+                    <h3 id="chat-with-name">Suhbatdosh</h3>
+                    <button class="close-chat-btn" onclick="closeChat()">✖</button>
+                </header>
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Xabarlar shu yerga tushadi -->
+                </div>
+                <div class="chat-footer">
+                    <input type="file" id="chat-file-input" style="display: none;" onchange="handleFileSelect()">
+                    <button class="attach-btn" onclick="document.getElementById('chat-file-input').click()">📎</button>
+                    <input type="text" id="chat-text-input" placeholder="Xabar yozing...">
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+                <div id="file-preview" class="hidden">Tanlangan fayl: <span id="file-name"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

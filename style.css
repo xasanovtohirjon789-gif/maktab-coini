@@ -1,0 +1,381 @@
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --secondary: #7209b7;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-main: #2b2d42;
+    --text-light: #8d99ae;
+    --danger: #ef233c;
+    --success: #38b000;
+    --border-radius: 12px;
+    --shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-light: #b0b0b0;
+    --shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Maktab mavzusidagi fon rasmi va ustidan oqish qatlam */
+    background: linear-gradient(rgba(245, 247, 250, 0.85), rgba(195, 207, 226, 0.9)),
+                url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+body.dark-mode {
+    background-image: linear-gradient(rgba(18, 18, 18, 0.9), rgba(30, 30, 30, 0.95)),
+                      url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop');
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Login Styles */
+#login-section {
+    max-width: 400px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+h2, h3, h4 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+    background: #fdfdfd;
+}
+
+body.dark-mode input, body.dark-mode textarea, body.dark-mode select {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #fff;
+}
+
+input:focus {
+    border-color: var(--primary);
+    outline: none;
+    background: #fff;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Password Toggle */
+.password-container {
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.password-container input {
+    margin: 0;
+    padding-right: 45px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    color: var(--text-light);
+    width: auto;
+    margin: 0;
+    padding: 5px;
+    font-size: 1.2rem;
+    box-shadow: none !important;
+}
+
+.eye-btn:hover {
+    background: none;
+    color: var(--primary);
+    transform: translateY(-50%);
+}
+
+/* Panels */
+.panel {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 20px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.logout-btn {
+    background-color: var(--danger);
+    width: auto;
+    margin: 0;
+    padding: 8px 20px;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background-color: #d90429;
+    box-shadow: 0 4px 10px rgba(239, 35, 60, 0.3);
+}
+
+/* Grid & Layout */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.section-box {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Lists & Items */
+ul { list-style: none; padding: 0; }
+li { padding: 12px; border-bottom: 1px solid #eee; }
+
+.class-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border-left: 5px solid var(--secondary);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.class-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Tables */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 20px; }
+th { background: #f1f3f5; color: var(--text-main); padding: 15px; text-align: left; font-weight: 600; }
+td { padding: 15px; border-bottom: 1px solid #eee; }
+
+/* Buttons & Utilities */
+.coin-btn { width: 32px; height: 32px; padding: 0; border-radius: 50%; margin: 0 4px; display: inline-flex; align-items: center; justify-content: center; }
+.btn-plus { background-color: var(--success); }
+.btn-minus { background-color: var(--danger); }
+.hidden { display: none !important; }
+.alert { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 15px 30px; border-radius: 50px; z-index: 1000; }
+
+/* Custom Classes for JS */
+.btn-back { float: right; font-size: 12px; background: var(--text-light); width: auto; padding: 6px 12px; margin: 0; }
+.btn-back:hover { background: var(--text-main); }
+.class-detail-box { border-top: 4px solid var(--primary) !important; }
+
+/* Theme Toggle Button */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 24px;
+    z-index: 1100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- CHAT MODAL STYLES --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+}
+
+.chat-container {
+    width: 90%;
+    max-width: 500px;
+    height: 80vh;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+body.dark-mode .chat-container {
+    background: #1e1e1e;
+}
+
+.chat-header {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 { color: white; margin: 0; font-size: 18px; }
+.close-chat-btn { background: none; border: none; color: white; font-size: 20px; cursor: pointer; width: auto; padding: 0; margin: 0; }
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.dark-mode .chat-messages {
+    background: #121212;
+}
+
+.message {
+    max-width: 75%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: var(--primary);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: white;
+    color: var(--text-main);
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .message.received {
+    background: #2d2d2d;
+    color: #e0e0e0;
+}
+
+.chat-footer {
+    padding: 10px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.dark-mode .chat-footer {
+    background: #1e1e1e;
+    border-top: 1px solid #333;
+}
+
+.attach-btn, .send-btn { width: 40px; height: 40px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 18px; }
+.attach-btn { background: #e9ecef; color: #555; }
+.send-btn { background: var(--primary); color: white; }
+#chat-text-input { margin: 0; border-radius: 20px; padding: 10px 15px; border: 1px solid #ddd; }
+
+.chat-image { max-width: 100%; border-radius: 8px; margin-top: 5px; cursor: pointer; }
+.chat-file-link { display: block; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; color: inherit; text-decoration: none; margin-top: 5px; }
+#file-preview { font-size: 12px; color: var(--primary); padding: 0 15px 5px; }
+
+.delete-msg-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0 0 0 8px;
+    width: auto;
+    margin: 0;
+}
+.delete-msg-btn:hover {
+    color: #fff;
+    background: transparent;
+    transform: scale(1.1);
+    box-shadow: none;
+}
